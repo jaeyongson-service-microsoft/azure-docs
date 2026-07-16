@@ -132,6 +132,13 @@ The following regions do not support Zone Redundant Storage (ZRS), if you have a
 - China North.
 - China North 2.
 
+### Migrate GPv1 ZRS to GPv2 LRS using API
+```
+az rest --method patch \
+  --url "https://management.azure.com/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>?api-version=2022-09-01" \
+  --body '{"sku":{"name":"Standard_LRS"},"kind":"StorageV2"}'
+```
+
 ### Information required for support request
 When contacting support, please provide the following information to help facilitate the migration process:
 - Subscription ID
